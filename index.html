@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الطالب محور التعلم · منصة تطوير مناهج اللغة العربية</title>
+  <!-- Google Fonts (خط عربي عصري) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (أيقونات احترافية) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f9fbfd;
+      color: #1e2f4e;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* حاوية رئيسية */
+    .container {
+      width: 90%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* الهيدر */
+    header {
+      background: linear-gradient(135deg, #0b2a4f 0%, #123b6e 100%);
+      color: white;
+      padding: 25px 0;
+      box-shadow: 0 10px 30px rgba(0, 20, 40, 0.15);
+      position: relative;
+      border-bottom: 5px solid #ffb347;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.5px;
+    }
+
+    .logo h1 span {
+      color: #ffb347;
+      font-weight: 800;
+    }
+
+    .logo p {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-top: 5px;
+      font-weight: 300;
+    }
+
+    .header-btn {
+      background-color: #ffb347;
+      color: #0b2a4f;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border: 2px solid transparent;
+    }
+
+    .header-btn:hover {
+      background-color: transparent;
+      color: #ffb347;
+      border-color: #ffb347;
+      transform: translateY(-3px);
+    }
+
+    /* قسم البطل (hero) */
+    .hero {
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB3aWR0aD0iNzAiIGhlaWdodD0iNzAiPjxwYXRoIGQ9Ik0zNSAwIDAgNzBoNzB6IiBmaWxsPSIjZjBmNWZhIiBmaWxsLW9wYWNpdHk9IjAuMDYiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcCkiLz48L3N2Zz4=');
+      background-color: #e8f0fe;
+      padding: 50px 0;
+      border-bottom: 1px solid #d9e2ef;
+    }
+
+    .hero .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .hero-text {
+      flex: 1 1 400px;
+    }
+
+    .hero-text h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #0b2a4f;
+      margin-bottom: 15px;
+    }
+
+    .hero-text h2 i {
+      color: #ffb347;
+      font-style: normal;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #2c3e5c;
+      margin-bottom: 25px;
+      max-width: 600px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      background: white;
+      border-radius: 20px;
+      padding: 15px 25px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffb347;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #4a5f7a;
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      text-align: center;
+    }
+
+    .hero-image i {
+      font-size: 12rem;
+      color: #ffb347;
+      opacity: 0.7;
+      filter: drop-shadow(10px 10px 20px rgba(0,0,0,0.1));
+    }
+
+    /* عنوان الأقسام */
+    .section-title {
+      text-align: center;
+      margin: 50px 0 30px;
+    }
+
+    .section-title h3 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #0b2a4f;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+
+    .section-title h3:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 20%;
+      width: 60%;
+      height: 4px;
+      background: #ffb347;
+      border-radius: 10px;
+    }
+
+    .section-title p {
+      color: #4a5f7a;
+      font-size: 1.1rem;
+      margin-top: 10px;
+    }
+
+    /* شبكة البطاقات */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .card {
+      background: white;
+      border-radius: 30px;
+      padding: 30px 25px;
+      box-shadow: 0 20px 30px -10px rgba(11, 42, 79, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid #eef3f9;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 40px -12px rgba(255, 179, 71, 0.25);
+      border-color: #ffb347;
+    }
+
+    .card-icon {
+      background: #f0f7ff;
+      width: 80px;
+      height: 80px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: #ffb347;
+      font-size: 2.8rem;
+      transition: 0.3s;
+    }
+
+    .card:hover .card-icon {
+      background: #ffb347;
+      color: white;
+    }
+
+    .card h4 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0b2a4f;
+    }
+
+    .card p {
+      color: #4a5f7a;
+      margin-bottom: 20px;
+      flex-grow: 1;
+      font-size: 1rem;
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: #eef3f9;
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0b2a4f;
+      margin-bottom: 15px;
+      align-self: flex-start;
+    }
+
+    .card-link {
+      text-decoration: none;
+      font-weight: 700;
+      color: #ffb347;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      transition: gap 0.3s;
+    }
+
+    .card-link i {
+      font-size: 0.9rem;
+    }
+
+    .card-link:hover {
+      gap: 10px;
+      color: #0b2a4f;
+    }
+
+    /* قسم الرؤية والخطوات */
+    .vision-section {
+      background: linear-gradient(120deg, #ffffff 0%, #f5f9ff 100%);
+      border-radius: 60px 60px 0 0;
+      padding: 60px 0;
+      margin-top: 50px;
+    }
+
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .step {
+      flex: 1 1 200px;
+      text-align: center;
+      background: white;
+      border-radius: 40px;
+      padding: 30px 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    }
+
+    .step .step-num {
+      background: #ffb347;
+      color: #0b2a4f;
+      width: 50px;
+      height: 50px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin: 0 auto 20px;
+    }
+
+    .step h5 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    /* شريط سفلي */
+    footer {
+      background: #0b2a4f;
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+      border-top: 5px solid #ffb347;
+    }
+
+    .footer-content p {
+      opacity: 0.8;
+      margin: 5px 0;
+    }
+
+    .footer-content i {
+      color: #ffb347;
+      margin: 0 5px;
+    }
+
+    /* تجاوب إضافي */
+    @media (max-width: 768px) {
+      .hero-text h2 {
+        font-size: 2rem;
+      }
+      .hero-image i {
+        font-size: 8rem;
+      }
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-content">
+    <div class="logo">
+      <h1>الطالب <span>محور التعلم</span></h1>
+      <p>تطوير مناهج اللغة العربية برؤية عصرية</p>
+    </div>
+    <a href="#" class="header-btn"><i class="fas fa-rocket"></i> انضم للمبادرة</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <h2>مناهج <i>تتكلّم</i> لغة الطالب</h2>
+      <p>منصة متكاملة لتحويل فصول اللغة العربية إلى مختبرات تفكير وإبداع، حيث الأنشطة التفاعلية والمشاريع الجماعية تنبض بالحياة.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">+120</div>
+          <div class="stat-label">نشاط تفاعلي</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">15</div>
+          <div class="stat-label">استراتيجية تعلم نشط</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24</div>
+          <div class="stat-label">مشروع جماعي</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <i class="fas fa-language"></i>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="section-title">
+    <h3>مرتكزات المشروع</h3>
+    <p>بطاقات تفاعلية تجسّد فلسفة الطالب محور التعلّم في مناهج اللغة العربية</p>
+  </div>
+
+  <!-- شبكة البطاقات الأساسية (النقاط المطلوبة) -->
+  <div class="cards-grid">
+    <!-- بطاقة 1: متمركز حول الطالب -->
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-user-graduate"></i></div>
+      <span class="card-tag">محور العملية</span>
+      <h4>الطالب في القلب</h4>
+      <p>أنشطة صُمّمت بالكامل لتنطلق من اهتمامات الطالب وخبراته، يختار مساره وأدواته ويشارك في بناء المعرفة.</p>
+      <a href="#" class="card-link">استكشف الأنشطة <i class="fas fa-arrow-left"></i></a>
+    </div>
+
+    <!-- بطاقة 2: التفكير النقدي -->
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-brain"></i></div>
+      <span class="card-tag">مهارات عليا</span>
+      <h4>تفكير نقدي</h4>
+      <p>تحليل النصوص، مناقشة القضايا، التمييز بين الحقيقة والرأي، وتقييم المصادر في سياقات لغوية أصيلة.</p>
+      <a href="#" class="card-link">اطلع على الأدوات <i class="fas fa-arrow-left"></i></a>
+    </div>
+
+    <!-- بطاقة 3: الإبداع -->
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+      <span class="card-tag">تعبير حر</span>
+      <h4>إبداع بلا حدود</h4>
+      <p>كتابة إبداعية، إنتاج قصص رقمية، تصميم لوحات لغوية، وتمثيل مشاهد مسرحية مستوحاة من الدروس.</p>
+      <a href="#" class="card-link">شاهد أمثلة <i class="fas fa-arrow-left"></i></a>
+    </div>
+
+    <!-- بطاقة 4: استراتيجيات التعلم النشط -->
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-people-arrows"></i></div>
+      <span class="card-tag">تفاعل ديناميكي</span>
+      <h4>تعلّم نشط</h4>
+      <p>الصف المقلوب، التعلم التعاوني، لعب الأدوار، العصف الذهني، وحلقات النقاش ضمن كل درس.</p>
+      <a href="#" class="card-link">الدليل الاستراتيجي <i class="fas fa-arrow-left"></i></a>
+    </div>
+
+    <!-- بطاقة 5: المشاريع الجماعية -->
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-project-diagram"></i></div>
+      <span class="card-tag">تعاون منتج</span>
+      <h4>مشاريع جماعية</h4>
+      <p>مشاريع لغوية متكاملة: إعداد مجلة صفية، تدوين بودكاست أدبي، تنظيم معرض للكتاب، وإنتاج أفلام قصيرة.</p>
+      <a href="#" class="card-link">نماذج مشاريع <i class="fas fa-arrow-left"></i></a>
+    </div>
+
+    <!-- بطاقة 6: تقويم مبتكر (إضافية لكنها تعزز الفكرة) -->
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-star"></i></div>
+      <span class="card-tag">تغذية راجعة</span>
+      <h4>تقويم من أجل التعلّم</h4>
+      <p>بطاقات ملاحظة، ملفات إنجاز الطالب، تقييم الأقران، وتأمل ذاتي يطوّر الأداء اللغوي.</p>
+      <a href="#" class="card-link">اكتشف آليات التقويم <i class="fas fa-arrow-left"></i></a>
+    </div>
+  </div>
+</div>
+
+<section class="vision-section">
+  <div class="container">
+    <div class="section-title">
+      <h3>رحلة التطوير: من التلقين إلى التمكين</h3>
+      <p>خطوات عملية لتحويل فصول اللغة العربية إلى بيئات تعلم متمركزة حول الطالب</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h5>تشخيص الاهتمامات</h5>
+        <p>استبيانات وحوارات مفتوحة لاختيار موضوعات قريبة من الطالب.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h5>أنشطة استكشافية</h5>
+        <p>مهام قصيرة تعتمد على الاكتشاف والتجريب قبل الشرح.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h5>مشروع جماعي</h5>
+        <p>تكوين فرق وتخطيط لمشروع لغوي يعالج قضية حقيقية.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h5>عرض وتأمل</h5>
+        <p>عرض المشاريع وتقييم جماعي مع تغذية راجعة بناءة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-content">
+    <p><i class="fas fa-copyright"></i> 2025 مشروع "الطالب محور التعلم" — جميع الحقوق محفوظة</p>
+    <p>مبادرة تطوير مناهج اللغة العربية | برعاية وزارة التربية والتعليم (نموذج تجريبي)</p>
+    <p>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-facebook"></i>
+      <i class="fab fa-youtube"></i>
+    </p>
+  </div>
+</footer>
+
+<!-- أيقونة عائمة بسيطة (إضافية) -->
+<div style="position: fixed; bottom: 30px; left: 30px; background: #ffb347; width: 60px; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: center; color: #0b2a4f; font-size: 2rem; box-shadow: 0 10px 20px rgba(0,0,0,0.2); cursor: pointer;">
+  <i class="fas fa-comment-dots"></i>
+</div>
+
+</body>
+</html>
